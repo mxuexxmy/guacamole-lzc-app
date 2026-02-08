@@ -1,0 +1,30 @@
+{
+  "name": "Guacamole",
+  "package": "xyz.mxue.guacamole",
+  "description": "Apache Guacamole 是一个无客户端远程桌面网关。它支持 VNC、RDP 和 SSH 等标准协议。我们称其为无客户端，因为不需要插件或客户端软件。",
+  "homepage": "https://github.com/apache/guacamole-server",
+  "author": "apache",
+  "app_features": [],
+  "subdomain": "guacamole",
+  "version": "0.0.1",
+  "iconPath": "lzc-app-icon.png",
+  "composePath": "docker-compose.yml",
+  "unsupported_platforms": [],
+  "lastRouteType": "from_compose",
+  "port_mappings": {
+    "guacamole_8348_8080": {
+      "use": true,
+      "type": "http",
+      "path": "/",
+      "targetPath": "/"
+    }
+  },
+  "image_jwetzell_guacamole": {
+    "originalImage": "jwetzell/guacamole",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/jwetzell/guacamole:f6b9603c75d07e5c",
+    "timestamp": "2025-03-19T13:57:13.124Z"
+  },
+  "guacamole_volume_/config_action": "emptyDir",
+  "guacamole_volume_/config_location": "app_data"
+}

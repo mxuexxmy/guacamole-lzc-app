@@ -1,0 +1,24 @@
+lzc-sdk-version: "0.1"
+name: Guacamole
+package: xyz.mxue.guacamole
+version: 0.0.1
+description: Apache Guacamole 是一个无客户端远程桌面网关。它支持 VNC、RDP 和 SSH 等标准协议。我们称其为无客户端，因为不需要插件或客户端软件。
+homepage: https://github.com/apache/guacamole-server
+author: apache
+application:
+  subdomain: guacamole
+  background_task: false
+  multi_instance: false
+  gpu_accel: false
+  kvm_accel: false
+  usb_accel: false
+  routes:
+    - /=http://guacamole.xyz.mxue.guacamole.lzcapp:8080/
+services:
+  guacamole:
+    image: registry.lazycat.cloud/mxuexxmy/jwetzell/guacamole:f6b9603c75d07e5c
+    environment:
+      - PUID=1026
+      - PGID=100
+    binds:
+      - /lzcapp/var/config:/config

@@ -1,0 +1,11 @@
+services:
+  guacamole:
+    image: jwetzell/guacamole
+    container_name: guacamole
+    environment:
+      - PUID=1026
+      - PGID=100
+    ports:
+      - "8348:8080"
+    volumes:
+      - /volume1/docker/guacamole:/config
